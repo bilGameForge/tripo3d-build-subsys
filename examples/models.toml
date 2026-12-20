@@ -1,0 +1,24 @@
+schema = 1
+output_root = "output"
+max_credits = 200
+
+[defaults]
+provider = "studio"
+family = "hd"
+model_version = "v3.1-20260211"
+formats = ["glb"]
+
+[[asset]]
+id = "crate"
+prompt = "weathered wooden supply crate with iron corner brackets"
+texture = { quality = "standard", pbr = true }
+lowpoly = { faces = 5000 }
+
+[[asset]]
+id = "scout"
+image = "refs/scout.png"
+texture = { quality = "standard", pbr = true }
+rig = { topology = "biped", spec = "mixamo" }
+animations = ["preset:biped:walk"]
+formats = ["glb", "fbx"]
+gates = ["model"]

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tripo3d-build"
+version = "0.0.1"
+description = "Tripo 3D model build subsystem for game pipelines (spec and scaffold; not yet functional)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = ["mcp>=2.0,<3"]
+
+[project.scripts]
+tripo3d-build = "tripo3d_build.cli:main"
+
+[dependency-groups]
+dev = ["jsonschema>=4.23", "mypy>=1.13", "pytest>=8.0", "ruff>=0.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tripo3d_build"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: opt-in paid provider tests (requires TRIPO3D_BUILD_LIVE=1)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.13"
+mypy_path = "src"
+disallow_untyped_defs = true
+warn_return_any = true
+check_untyped_defs = true

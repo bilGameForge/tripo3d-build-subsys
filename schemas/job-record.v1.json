@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One step's durable record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "request_sha256",
+    "idempotency_key",
+    "provider",
+    "op",
+    "state",
+    "created_at"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "provider": {
+      "enum": [
+        "studio",
+        "openapi",
+        "fake"
+      ]
+    },
+    "op": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "intent",
+        "unconfirmed",
+        "submitted",
+        "succeeded",
+        "failed",
+        "expired",
+        "cancelled"
+      ]
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "estimated_credits": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "error_code": {
+      "type": "string"
+    }
+  }
+}

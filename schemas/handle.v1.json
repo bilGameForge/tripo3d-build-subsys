@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Handle to a model held in Tripo",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "provider",
+    "model_id",
+    "request_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "provider": {
+      "enum": [
+        "studio",
+        "openapi",
+        "fake"
+      ]
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rigged": {
+      "type": "boolean"
+    },
+    "textured": {
+      "type": "boolean"
+    },
+    "segmented": {
+      "type": "boolean"
+    }
+  }
+}
