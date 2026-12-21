@@ -3,59 +3,337 @@
   "title": "tripo3d-build manifest v1 (parsed TOML)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "output_root", "asset"],
+  "required": [
+    "schema",
+    "output_root",
+    "asset"
+  ],
   "properties": {
-    "schema": {"const": 1},
-    "output_root": {"type": "string", "minLength": 1},
-    "max_credits": {"type": "integer", "minimum": 0},
-    "defaults": {"$ref": "#/$defs/settings"},
-    "asset": {"type": "array", "minItems": 1, "maxItems": 500, "items": {"$ref": "#/$defs/asset"}}
+    "schema": {
+      "const": 1
+    },
+    "output_root": {
+      "type": "string",
+      "minLength": 1
+    },
+    "max_credits": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "defaults": {
+      "$ref": "#/$defs/settings"
+    },
+    "asset": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    }
   },
   "$defs": {
     "common": {
-      "provider": {"enum": ["studio", "openapi", "fake"]},
-      "family": {"enum": ["hd", "smart_mesh"]},
-      "model_version": {"type": "string"},
-      "formats": {"type": "array", "minItems": 1, "uniqueItems": true,
-                  "items": {"enum": ["glb", "fbx", "obj", "stl", "usdz", "3mf"]}}
+      "provider": {
+        "enum": [
+          "studio",
+          "openapi",
+          "fake"
+        ]
+      },
+      "family": {
+        "enum": [
+          "hd",
+          "smart_mesh"
+        ]
+      },
+      "model_version": {
+        "type": "string"
+      },
+      "formats": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "glb",
+            "fbx",
+            "obj",
+            "stl",
+            "usdz",
+            "3mf"
+          ]
+        }
+      }
     },
     "settings": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "provider": {"$ref": "#/$defs/common/provider"},
-        "family": {"$ref": "#/$defs/common/family"},
-        "model_version": {"$ref": "#/$defs/common/model_version"},
-        "formats": {"$ref": "#/$defs/common/formats"}
+        "provider": {
+          "$ref": "#/$defs/common/provider"
+        },
+        "family": {
+          "$ref": "#/$defs/common/family"
+        },
+        "model_version": {
+          "$ref": "#/$defs/common/model_version"
+        },
+        "formats": {
+          "$ref": "#/$defs/common/formats"
+        }
       }
     },
     "asset": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id"],
-      "oneOf": [{"required": ["prompt"]}, {"required": ["image"]}, {"required": ["views"]}, {"required": ["import"]}],
+      "required": [
+        "id"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "prompt"
+          ]
+        },
+        {
+          "required": [
+            "image"
+          ]
+        },
+        {
+          "required": [
+            "views"
+          ]
+        },
+        {
+          "required": [
+            "import"
+          ]
+        }
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_]{0,63}$"},
-        "prompt": {"type": "string", "minLength": 1, "maxLength": 2000},
-        "image": {"type": "string"},
-        "views": {"type": "object", "additionalProperties": false, "required": ["front"], "minProperties": 2,
-                  "properties": {"front": {"type": "string"}, "left": {"type": "string"},
-                                 "back": {"type": "string"}, "right": {"type": "string"}}},
-        "import": {"type": "string"},
-        "provider": {"$ref": "#/$defs/common/provider"},
-        "family": {"$ref": "#/$defs/common/family"},
-        "model_version": {"$ref": "#/$defs/common/model_version"},
-        "formats": {"$ref": "#/$defs/common/formats"},
-        "texture": {"type": "object", "additionalProperties": false,
-                    "properties": {"quality": {"enum": ["standard", "detailed", "extreme"]}, "pbr": {"type": "boolean"}}},
-        "lowpoly": {"type": "object", "additionalProperties": false, "required": ["faces"],
-                    "properties": {"faces": {"type": "integer", "minimum": 500, "maximum": 25000}, "quad": {"type": "boolean"}}},
-        "rig": {"type": "object", "additionalProperties": false, "required": ["topology"],
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_]{0,63}$"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "image": {
+          "type": "string"
+        },
+        "views": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "front"
+          ],
+          "minProperties": 2,
+          "properties": {
+            "front": {
+              "type": "string"
+            },
+            "left": {
+              "type": "string"
+            },
+            "back": {
+              "type": "string"
+            },
+            "right": {
+              "type": "string"
+            }
+          }
+        },
+        "import": {
+          "type": "string"
+        },
+        "provider": {
+          "$ref": "#/$defs/common/provider"
+        },
+        "family": {
+          "$ref": "#/$defs/common/family"
+        },
+        "model_version": {
+          "$ref": "#/$defs/common/model_version"
+        },
+        "formats": {
+          "$ref": "#/$defs/common/formats"
+        },
+        "texture": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "quality": {
+              "enum": [
+                "standard",
+                "detailed",
+                "extreme"
+              ]
+            },
+            "pbr": {
+              "type": "boolean"
+            },
+            "mode": {
+              "enum": [
+                "traditional",
+                "native"
+              ]
+            },
+            "upscale": {
+              "enum": [
+                "detailed",
+                "extreme"
+              ]
+            }
+          }
+        },
+        "lowpoly": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "faces"
+          ],
+          "properties": {
+            "faces": {
+              "type": "integer",
+              "minimum": 500,
+              "maximum": 25000
+            },
+            "quad": {
+              "type": "boolean"
+            }
+          }
+        },
+        "rig": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "topology"
+          ],
+          "properties": {
+            "topology": {
+              "enum": [
+                "biped",
+                "quadruped",
+                "hexapod",
+                "octopod",
+                "avian",
+                "serpentine",
+                "aquatic",
+                "others"
+              ]
+            },
+            "spec": {
+              "enum": [
+                "tripo",
+                "mixamo",
+                "actorcore",
+                "unity",
+                "unreal",
+                "vrm"
+              ]
+            }
+          }
+        },
+        "animations": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^preset:[a-z0-9_:]+$"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "topology": {"enum": ["biped", "quadruped", "hexapod", "octopod", "avian", "serpentine", "aquatic", "others"]},
-                  "spec": {"enum": ["tripo", "mixamo", "actorcore", "unity", "unreal", "vrm"]}}},
-        "animations": {"type": "array", "items": {"type": "string"}},
-        "gates": {"type": "array", "uniqueItems": true, "items": {"enum": ["model", "texture"]}}
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "seconds": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "text",
+                  "seconds"
+                ]
+              }
+            ]
+          }
+        },
+        "gates": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "model",
+              "texture"
+            ]
+          }
+        },
+        "parts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "granularity": {
+              "enum": [
+                "simple",
+                "balanced",
+                "detailed"
+              ]
+            }
+          },
+          "required": [
+            "granularity"
+          ]
+        },
+        "segment": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "granularity": {
+              "enum": [
+                "simple",
+                "balanced",
+                "detailed"
+              ]
+            }
+          },
+          "required": [
+            "granularity"
+          ]
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "remesh": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "faces": {
+              "type": "integer",
+              "minimum": 500,
+              "maximum": 50000
+            },
+            "quad": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "faces"
+          ]
+        },
+        "uv": {
+          "type": "boolean"
+        }
       }
     }
   }

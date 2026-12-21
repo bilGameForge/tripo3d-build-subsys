@@ -9,16 +9,17 @@ description = "Tripo 3D model build subsystem for game pipelines (spec and scaff
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
-dependencies = ["mcp>=2.0,<3"]
+dependencies = ["jsonschema>=4.23", "mcp>=2.0,<3"]
 
 [project.scripts]
 tripo3d-build = "tripo3d_build.cli:main"
 
 [dependency-groups]
-dev = ["jsonschema>=4.23", "mypy>=1.13", "pytest>=8.0", "ruff>=0.8"]
+dev = ["mypy>=1.13", "pytest>=8.0", "ruff>=0.8", "types-jsonschema>=4.23"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tripo3d_build"]
+force-include = { "schemas" = "tripo3d_build/schemas" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

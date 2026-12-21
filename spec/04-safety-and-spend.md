@@ -13,7 +13,8 @@
 ## Resume
 
 - R-50 `request_hash` = sha256 of canonical JSON of `{provider, op, params, input hashes or upstream
-  request hashes, model_version}`. Output paths are excluded.
+  request hashes, model_version}`. Output and input paths are excluded;
+  input files are identified by content.
 - R-51 `idempotency_key` = `t3b-<hash prefix>-<generation>`. Generation rises only on `--force` or an
   explicit retry of a terminally failed job.
 - R-52 The job record (`schemas/job-record.v1.json`) is appended and fsynced **before** submit:

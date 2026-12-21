@@ -28,8 +28,11 @@ Reference credits: HD v3.5 30; HD v2.5-3.1 15; Smart Mesh P1 35, P2 100; 2K text
 rig 20; retarget 10; segmentation 40; part generation 30; triangle retopology 5.
 Source: <https://github.com/Tripo-Developer/Tripo-Studio-MCP>.
 
+Reported by agents working on those projects, 2026-12-20, checked against their source: duplicate
+node types are fatal in game-pipeline; `meshy.verify` fails unskinned and compressed meshes.
+
 ## Pending (spike T1)
 
 Device flow and refresh with our own client; `client_credentials` eligibility; signed URL lifetime;
 idempotency key retention; concurrency limit per plan; openapi endpoint shapes and idempotency;
-export compression; actual charges.
+export compression; export units and up axis; actual charges.

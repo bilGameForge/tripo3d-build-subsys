@@ -33,7 +33,8 @@ With no idempotency key, an unconfirmed submit **blocks** that step until the us
 
 ## fake
 
-Deterministic, offline, writes valid GLB v2 boxes and PNG previews, supports scripted failures
+Deterministic, offline, writes valid, densely tessellated GLB v2 meshes (not 8-vertex boxes, which
+Blender trim and decimate steps reduce to nothing) and PNG previews, supports scripted failures
 (timeout after accept, task failure, expired URL, changed schema). It is what every test uses.
 
 ## Agent-driven use

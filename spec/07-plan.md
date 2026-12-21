@@ -5,7 +5,7 @@ Each task starts from failing tests, ends green, is one commit.
 - [ ] **T1 Spike** (timeboxed, results into `research.md`): DCR + device flow with our own client;
       tool schema snapshot; one paid task end to end; export quota on the owner's plan; GLB
       compression in Godot.
-- [ ] **T2** models, errors, manifest, hashing (M, H)
+- [x] **T2** models, errors, manifest, hashing (M, H). Done 2026-12-20.
 - [ ] **T3** job ledger, budget, paths, records (B, RS1-2)
 - [ ] **T4** fake provider and contract suite (C)
 - [ ] **T5** runner, gates, `plan`/`build`/`status`/`recover`/`approve` (RS, GA, P1)

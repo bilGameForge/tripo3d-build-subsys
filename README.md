@@ -4,7 +4,7 @@ A build subsystem that will turn a list of game assets into 3D models with
 [Tripo](https://studio.tripo3d.ai/): generate, texture, retopologise, rig, animate, export, with
 credit caps and resume so the same work is not paid for twice.
 
-**Status: specification and scaffold only. Nothing generates models yet.** Start at
+**Status: specification, plus manifest loading and request hashing. Nothing generates models yet.** Start at
 [spec/](spec/README.md).
 
 It is designed to plug into a game toolchain:

@@ -8,6 +8,11 @@ See [examples/models.toml](../examples/models.toml); shape in `schemas/manifest.
 - R-11 Exactly one source per asset: `prompt`, `image`, `views`, or `import`.
 - R-12 `max_credits` is required for a real build (in the file or `--max-credits`).
 - R-13 Model versions are explicit in the lock even when the manifest says `"default"`.
+- R-14 Input files must lie inside the manifest's directory (after symlinks), be a supported type and
+  within Studio's upload limits (image 20 MiB, model 100 MiB). `output_root` is relative to that directory.
+- R-15 Optional steps per asset: `texture{quality,pbr,mode,upscale}`, `parts{granularity}`,
+  `segment{granularity}`, `complete`, `lowpoly{faces,quad}`, `remesh{faces,quad}`, `uv`, `rig`,
+  `animations` (preset ids, or `{text,seconds}`), `gates`. No `texture` means an untextured model.
 
 ## Outputs
 

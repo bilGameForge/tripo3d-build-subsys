@@ -7,11 +7,13 @@
     "schema",
     "provider",
     "model_id",
-    "request_sha256"
+    "request_sha256",
+    "task_id",
+    "estimated_credits"
   ],
   "properties": {
     "schema": {
-      "const": 1
+      "const": "tripo3d/handle@1"
     },
     "provider": {
       "enum": [
@@ -35,6 +37,16 @@
     },
     "segmented": {
       "type": "boolean"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "estimated_credits": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
     }
   }
 }

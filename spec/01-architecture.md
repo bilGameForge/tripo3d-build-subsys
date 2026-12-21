@@ -15,7 +15,7 @@
 ```
 src/tripo3d_build/
   api.py cli.py mcp_server.py models.py errors.py config.py secrets.py
-  core/          manifest planner budget runner jobs records paths download gates
+  core/          manifest hashing planner budget runner jobs records paths download gates
   providers/     base registry studio openapi fake
   integrations/  game_pipeline game_factory
 schemas/         *.v1.json (public contracts)
