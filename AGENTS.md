@@ -1,5 +1,7 @@
 # Agent instructions for tripo3d-build-subsys
 
+> **Bootstrap first.** Before using Game Factory tools in any game, read the [Game Factory Handbook](https://github.com/bilGameForge/game-factory-handbook#readme) and its [agent instructions](https://github.com/bilGameForge/game-factory-handbook/blob/main/AGENTS.md). Use its catalog to select tools, then follow the local setup instructions.
+
 Read `spec/README.md` first. Write the tests in `spec/06-test-matrix.md` before the code.
 
 ## Money
