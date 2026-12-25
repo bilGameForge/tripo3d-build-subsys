@@ -28,7 +28,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 
 Use the [handbook bootstrap](https://github.com/bsommers/game-factory-handbook/tree/HEAD/bootstrap) to find related tools.
 From the workspace containing both checkouts, run
-`python3 game-factory-handbook/bootstrap/bootstrap.py status --repo tripo3d-build-subsys`.
+`node game-factory-handbook/scripts/bootstrap.mjs status --repo tripo3d-build-subsys`.
 Run the commands below inside `tripo3d-build-subsys`. Preserve local project instructions.
 
 ### Prepare model requests

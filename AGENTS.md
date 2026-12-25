@@ -24,7 +24,7 @@ Read `spec/README.md` first. Write the tests in `spec/06-test-matrix.md` before 
 
 Use the [handbook bootstrap](https://github.com/bsommers/game-factory-handbook/tree/HEAD/bootstrap) to find related tools.
 From the workspace containing both checkouts, run
-`python3 game-factory-handbook/bootstrap/bootstrap.py status --repo tripo3d-build-subsys`.
+`node game-factory-handbook/scripts/bootstrap.mjs status --repo tripo3d-build-subsys`.
 Run the commands below inside `tripo3d-build-subsys`. Preserve local project instructions.
 
 ### Prepare model requests
