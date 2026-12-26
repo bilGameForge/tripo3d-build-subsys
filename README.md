@@ -37,7 +37,7 @@ Licensed under the [Apache License 2.0](LICENSE).
 <!-- game-factory-handbook:start -->
 ## Game toolchain
 
-Use the [handbook bootstrap](https://github.com/bilGameForge/game-factory-handbook/tree/docs/game-bootstrap/bootstrap) to find related tools.
+Use the [handbook bootstrap](https://github.com/bilGameForge/game-factory-handbook/tree/main/bootstrap) to find related tools.
 From the workspace containing both checkouts, run
 `node game-factory-handbook/scripts/bootstrap.mjs status --repo tripo3d-build-subsys`.
 Run the commands below inside `tripo3d-build-subsys`. Preserve local project instructions.
